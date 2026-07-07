@@ -1,25 +1,26 @@
 import React, { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
 
+const NAV_ITEMS = [
+  { label: 'Home', id: 'home' },
+  { label: 'About', id: 'about' },
+  { label: 'Skills', id: 'skills' },
+  { label: 'Projects', id: 'projects' },
+  { label: 'Achievements', id: 'achievements' },
+  { label: 'Certificates', id: 'certificates' },
+  { label: 'Contact', id: 'contact' },
+];
+
 export default function Navbar() {
   const [isOpen, setIsOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('home');
   const [scrolled, setScrolled] = useState(false);
 
-  const navItems = [
-    { label: 'Home', id: 'home' },
-    { label: 'About', id: 'about' },
-    { label: 'Skills', id: 'skills' },
-    { label: 'Projects', id: 'projects' },
-    { label: 'Achievements', id: 'achievements' },
-    { label: 'Contact', id: 'contact' },
-  ];
-
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 20);
       const scrollPosition = window.scrollY + 200;
-      for (const item of navItems) {
+      for (const item of NAV_ITEMS) {
         const el = document.getElementById(item.id);
         if (el) {
           const top = el.offsetTop;
@@ -64,7 +65,7 @@ export default function Navbar() {
 
       {/* Desktop Nav Links */}
       <div className="hidden md:flex items-center gap-1 text-[11px] font-semibold uppercase tracking-wider">
-        {navItems.map((item) => (
+        {NAV_ITEMS.map((item) => (
           <button
             key={item.id}
             onClick={() => handleScrollTo(item.id)}
@@ -102,7 +103,7 @@ export default function Navbar() {
       {/* Mobile Nav Drawer */}
       {isOpen && (
         <div className="absolute top-full left-0 w-full bg-[#0F172A]/95 backdrop-blur-xl border-b border-white/[0.08] shadow-2xl md:hidden flex flex-col p-4 space-y-1 z-50 animate-fade-in-down">
-          {navItems.map((item) => (
+          {NAV_ITEMS.map((item) => (
             <button
               key={item.id}
               onClick={() => handleScrollTo(item.id)}

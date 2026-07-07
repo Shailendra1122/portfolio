@@ -13,26 +13,25 @@ function Particle({ style }) {
   );
 }
 
+const SKILLS_LIST = [
+  'Java Full Stack Developer',
+  'AI Enthusiast',
+  'Backend Engineer',
+  'Open Source Contributor',
+  'Spring Boot Microservices'
+];
+
 export default function HeroSection() {
   const [typedText, setTypedText] = useState('');
   const [skillIndex, setSkillIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  const [particles, setParticles] = useState([]);
   const canvasRef = useRef(null);
   const animFrameRef = useRef(null);
-
-  const skills = [
-    'Java Full Stack Developer',
-    'AI Enthusiast',
-    'Backend Engineer',
-    'Open Source Contributor',
-    'Spring Boot Microservices'
-  ];
 
   // Typing animation
   useEffect(() => {
     let timer;
-    const currentFull = skills[skillIndex];
+    const currentFull = SKILLS_LIST[skillIndex];
 
     if (isDeleting) {
       timer = setTimeout(() => {
@@ -47,8 +46,10 @@ export default function HeroSection() {
     if (!isDeleting && typedText === currentFull) {
       timer = setTimeout(() => setIsDeleting(true), 2000);
     } else if (isDeleting && typedText === '') {
-      setIsDeleting(false);
-      setSkillIndex(prev => (prev + 1) % skills.length);
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setSkillIndex(prev => (prev + 1) % SKILLS_LIST.length);
+      }, 0);
     }
 
     return () => clearTimeout(timer);

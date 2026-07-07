@@ -5,6 +5,7 @@ import AboutSection from "./components/AboutSection";
 import SkillsSection from "./components/SkillsSection";
 import ProjectsSection from "./components/ProjectsSection";
 import AchievementsSection from "./components/AchievementsSection";
+import CertificatesSection from "./components/CertificatesSection";
 import ContactSection from "./components/ContactSection";
 import TrailingCursor from "./components/TrailingCursor";
 import { ArrowUp } from "lucide-react";
@@ -51,6 +52,7 @@ function App() {
         <SkillsSection />
         <ProjectsSection />
         <AchievementsSection />
+        <CertificatesSection />
         <ContactSection />
       </main>
 

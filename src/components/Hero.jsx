@@ -3,22 +3,22 @@ import { motion } from 'framer-motion';
 import { Terminal, Code, Cpu, Sparkles, FolderKanban, Download, Mail, Play } from 'lucide-react';
 import resumePdf from '../assets/RESUME.pdf';
 
+const HERO_SKILLS_LIST = [
+  'Spring Boot Microservices',
+  'Scalable REST APIs',
+  'React & Frontend Interfaces',
+  'AI/ML Models & Python',
+  'Database Optimization'
+];
+
 export default function Hero({ onNavigate }) {
   const [typedText, setTypedText] = useState('');
   const [skillIndex, setSkillIndex] = useState(0);
   const [isDeleting, setIsDeleting] = useState(false);
-  
-  const skills = [
-    'Spring Boot Microservices',
-    'Scalable REST APIs',
-    'React & Frontend Interfaces',
-    'AI/ML Models & Python',
-    'Database Optimization'
-  ];
 
   useEffect(() => {
     let timer;
-    const currentFull = skills[skillIndex];
+    const currentFull = HERO_SKILLS_LIST[skillIndex];
 
     if (isDeleting) {
       timer = setTimeout(() => {
@@ -34,8 +34,10 @@ export default function Hero({ onNavigate }) {
       // Pause at full text
       timer = setTimeout(() => setIsDeleting(true), 2000);
     } else if (isDeleting && typedText === '') {
-      setIsDeleting(false);
-      setSkillIndex(prev => (prev + 1) % skills.length);
+      timer = setTimeout(() => {
+        setIsDeleting(false);
+        setSkillIndex(prev => (prev + 1) % HERO_SKILLS_LIST.length);
+      }, 0);
     }
 
     return () => clearTimeout(timer);

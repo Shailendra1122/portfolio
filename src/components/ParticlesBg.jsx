@@ -1,5 +1,40 @@
 import React, { useEffect, useRef } from 'react';
 
+const COLORS = ['#00ffcc', '#a855f7', '#ec4899', '#3b82f6'];
+
+class Particle {
+  constructor(width, height) {
+    this.x = Math.random() * width;
+    this.y = Math.random() * height;
+    this.size = Math.random() * 2 + 1;
+    this.speedX = (Math.random() - 0.5) * 0.4;
+    this.speedY = (Math.random() - 0.5) * 0.4;
+    this.color = COLORS[Math.floor(Math.random() * COLORS.length)];
+    this.alpha = Math.random() * 0.5 + 0.2;
+  }
+
+  update(width, height) {
+    this.x += this.speedX;
+    this.y += this.speedY;
+
+    // Bounce on boundaries
+    if (this.x < 0 || this.x > width) this.speedX *= -1;
+    if (this.y < 0 || this.y > height) this.speedY *= -1;
+  }
+
+  draw(ctx) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+    ctx.fillStyle = this.color;
+    ctx.globalAlpha = this.alpha;
+    ctx.shadowBlur = 4;
+    ctx.shadowColor = this.color;
+    ctx.fill();
+    ctx.restore();
+  }
+}
+
 export default function ParticlesBg() {
   const canvasRef = useRef(null);
 
@@ -10,7 +45,6 @@ export default function ParticlesBg() {
     const ctx = canvas.getContext('2d');
     let animationFrameId;
     let particles = [];
-    const colors = ['#00ffcc', '#a855f7', '#ec4899', '#3b82f6'];
 
     const resizeCanvas = () => {
       canvas.width = window.innerWidth;
@@ -18,44 +52,11 @@ export default function ParticlesBg() {
       initParticles();
     };
 
-    class Particle {
-      constructor() {
-        this.x = Math.random() * canvas.width;
-        this.y = Math.random() * canvas.height;
-        this.size = Math.random() * 2 + 1;
-        this.speedX = (Math.random() - 0.5) * 0.4;
-        this.speedY = (Math.random() - 0.5) * 0.4;
-        this.color = colors[Math.floor(Math.random() * colors.length)];
-        this.alpha = Math.random() * 0.5 + 0.2;
-      }
-
-      update() {
-        this.x += this.speedX;
-        this.y += this.speedY;
-
-        // Bounce on boundaries
-        if (this.x < 0 || this.x > canvas.width) this.speedX *= -1;
-        if (this.y < 0 || this.y > canvas.height) this.speedY *= -1;
-      }
-
-      draw() {
-        ctx.save();
-        ctx.beginPath();
-        ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-        ctx.fillStyle = this.color;
-        ctx.globalAlpha = this.alpha;
-        ctx.shadowBlur = 4;
-        ctx.shadowColor = this.color;
-        ctx.fill();
-        ctx.restore();
-      }
-    }
-
     const initParticles = () => {
       particles = [];
       const count = Math.min(Math.floor((canvas.width * canvas.height) / 15000), 100);
       for (let i = 0; i < count; i++) {
-        particles.push(new Particle());
+        particles.push(new Particle(canvas.width, canvas.height));
       }
     };
 
@@ -109,8 +110,8 @@ export default function ParticlesBg() {
       }
 
       particles.forEach((p) => {
-        p.update();
-        p.draw();
+        p.update(canvas.width, canvas.height);
+        p.draw(ctx);
       });
       drawLines();
       animationFrameId = requestAnimationFrame(animate);

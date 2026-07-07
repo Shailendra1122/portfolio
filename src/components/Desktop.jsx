@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Taskbar from './Taskbar';
 import DesktopIcon from './DesktopIcon';
 import Window from './Window';
@@ -34,28 +34,32 @@ export default function Desktop({ initialApp, onBackToHero }) {
   const [activeWindowId, setActiveWindowId] = useState(null);
   const [zIndexCounter, setZIndexCounter] = useState(10);
 
+  const openApp = useCallback((appId) => {
+    setActiveWindowId(appId);
+    setZIndexCounter((prevZ) => {
+      const nextZ = prevZ + 1;
+      setWindows((prevW) => {
+        if (!prevW.find((w) => w.id === appId)) {
+          return [
+            ...prevW,
+            { ...APPS_CONFIG[appId], isMinimized: false, zIndex: nextZ }
+          ];
+        }
+        return prevW.map((w) => (w.id === appId ? { ...w, isMinimized: false, zIndex: nextZ } : w));
+      });
+      return nextZ;
+    });
+  }, []);
+
   // Focus and open initial app if navigated with quick CTA from Hero
   useEffect(() => {
     if (initialApp && APPS_CONFIG[initialApp]) {
-      openApp(initialApp);
+      const timer = setTimeout(() => {
+        openApp(initialApp);
+      }, 0);
+      return () => clearTimeout(timer);
     }
-  }, [initialApp]);
-
-  const openApp = (appId) => {
-    setActiveWindowId(appId);
-    setZIndexCounter((prev) => prev + 1);
-
-    if (!windows.find((w) => w.id === appId)) {
-      setWindows((prev) => [
-        ...prev,
-        { ...APPS_CONFIG[appId], isMinimized: false, zIndex: zIndexCounter + 1 }
-      ]);
-    } else {
-      setWindows((prev) =>
-        prev.map((w) => (w.id === appId ? { ...w, isMinimized: false, zIndex: zIndexCounter + 1 } : w))
-      );
-    }
-  };
+  }, [initialApp, openApp]);
 
   const closeWindow = (appId) => {
     setWindows((prev) => prev.filter((w) => w.id !== appId));

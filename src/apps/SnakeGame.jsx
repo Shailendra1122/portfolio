@@ -12,11 +12,11 @@ export default function SnakeGame({ onExit }) {
   const [gameOver, setGameOver] = useState(false);
   const [score, setScore] = useState(0);
 
-  const snakeRef = useRef(snake);
-  snakeRef.current = snake;
-
   const directionRef = useRef(direction);
-  directionRef.current = direction;
+
+  useEffect(() => {
+    directionRef.current = direction;
+  }, [direction]);
 
   const handleKeyDown = useCallback((e) => {
     const { key } = e;
