@@ -249,7 +249,7 @@ export default function HeroSection() {
         {/* Stats Row */}
         <div className="grid grid-cols-3 gap-6 max-w-sm w-full animate-fade-in-up" style={{ animationDelay: '0.7s' }}>
           {[
-            { value: '12+', label: 'GitHub Repos' },
+            { value: '25+', label: 'GitHub Repos' },
             { value: '5+', label: 'Projects' },
             { value: '3+', label: 'Years Coding' },
           ].map((stat, i) => (

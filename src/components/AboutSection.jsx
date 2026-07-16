@@ -20,7 +20,7 @@ function AnimatedStat({ value, label, delay = 0 }) {
   return (
     <div
       ref={ref}
-      className={`glass-card p-5 flex flex-col items-center justify-center text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
+      className={`glass-card p-4 sm:p-5 flex flex-col items-center justify-center text-center transition-all duration-700 ${inView ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-8'}`}
       style={{ transitionDelay: `${delay}ms` }}
     >
       <span className="text-3xl font-black gradient-text mb-1">{value}</span>
@@ -33,10 +33,10 @@ export default function AboutSection() {
   const [sectionRef, sectionInView] = useInView(0.1);
 
   const learningItems = [
-    'Advanced Machine Learning & Deep Learning',
-    'Cloud Architecture (AWS, Docker)',
-    'Web3 & Blockchain Fundamentals',
-    'Advanced Cybersecurity Techniques',
+    'Data Structures & Algorithms (DSA)',
+    'System Design & Software Architecture',
+    'RESTful API Development',
+    'Git & Version Control Systems',
   ];
 
   const driveItems = [
@@ -47,10 +47,9 @@ export default function AboutSection() {
   ];
 
   const stats = [
-    { value: '12+', label: 'GitHub Repos' },
+    { value: '25+', label: 'GitHub Repos' },
     { value: '5+', label: 'Projects Built' },
     { value: '1', label: 'Sim Program' },
-    { value: '3', label: 'Degrees' },
   ];
 
   return (
@@ -129,7 +128,7 @@ export default function AboutSection() {
         </div>
 
         {/* Stats Row */}
-        <div className="md:col-span-7 grid grid-cols-2 sm:grid-cols-4 gap-4">
+        <div className="md:col-span-7 grid grid-cols-3 gap-3 sm:gap-4">
           {stats.map((st, idx) => (
             <AnimatedStat key={idx} value={st.value} label={st.label} delay={idx * 100} />
           ))}

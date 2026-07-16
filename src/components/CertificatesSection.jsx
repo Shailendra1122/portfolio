@@ -128,6 +128,18 @@ const CERTIFICATES_DATA = [
     file: 'Cisco NetAcad/CCNA-_Enterprise_Networking-_Security-_and_Automation_certificate_23053299-kiit-ac-in_5414f38c-829e-4ad9-b4c1-8ddf7369ffbf.pdf',
   },
   {
+    title: 'Introduction to Cybersecurity',
+    issuer: 'Cisco NetAcad',
+    category: 'Security',
+    icon: Shield,
+    gradient: 'from-[#6366F1] to-[#4F46E5]',
+    glowColor: 'rgba(99,102,241,0.25)',
+    ringColor: 'border-[#6366F1]/30',
+    accentColor: '#6366F1',
+    categoryColor: 'bg-indigo-500/10 text-indigo-400 border-indigo-500/20',
+    file: 'Cisco NetAcad/Introduction_to_Cybersecurity_certificate_23053299-kiit-ac-in_d11a85a0-c575-44c4-b5ce-8c602e2cb92f.pdf',
+  },
+  {
     title: 'Data Analytics Essentials',
     issuer: 'Cisco NetAcad',
     category: 'Data Science',
