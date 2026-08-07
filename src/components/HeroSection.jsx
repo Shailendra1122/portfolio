@@ -137,7 +137,7 @@ export default function HeroSection() {
   const socialLinks = [
     { icon: Github, href: 'https://github.com/Shailendra1122/', label: 'GitHub', color: 'hover:text-white' },
     { icon: Linkedin, href: 'https://www.linkedin.com/in/shailendra-pratap-singh-067281362/', label: 'LinkedIn', color: 'hover:text-sky-400' },
-    { icon: Code2, href: 'https://leetcode.com/u/Shailendra1122/', label: 'LeetCode', color: 'hover:text-amber-400' },
+    { icon: Code2, href: 'https://leetcode.com/u/Shailendra040/', label: 'LeetCode', color: 'hover:text-amber-400' },
     { icon: Mail, href: 'mailto:shailendraprbns@gmail.com', label: 'Email', color: 'hover:text-[#FF5F8F]' },
   ];
 

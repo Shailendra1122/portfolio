@@ -90,7 +90,7 @@ export default function ContactSection() {
     {
       icon: Briefcase,
       label: 'Status',
-      value: '3rd Year CSE @ KIIT DU',
+      value: '4th Year CSE @ KIIT DU',
       href: null,
       iconBg: 'bg-[#F97316]/10 border-[#F97316]/20 text-[#F97316]',
     },
@@ -112,8 +112,8 @@ export default function ContactSection() {
     {
       icon: Code2,
       label: 'LeetCode',
-      href: 'https://leetcode.com/u/Shailendra1122/',
-      sub: '@Shailendra1122',
+      href: 'https://leetcode.com/u/Shailendra040/',
+      sub: '@Shailendra040',
     },
     {
       icon: MessageSquare,

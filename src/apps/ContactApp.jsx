@@ -124,7 +124,7 @@ export default function ContactApp() {
                 <span>LinkedIn</span>
               </a>
               <a 
-                href="https://leetcode.com/u/Shailendra1122/"
+                href="https://leetcode.com/u/Shailendra040/"
                 target="_blank" 
                 rel="noopener noreferrer" 
                 className="flex items-center gap-2 p-2 border border-white/5 rounded-lg hover:bg-amber-500/10 transition-colors"

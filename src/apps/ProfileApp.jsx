@@ -33,7 +33,7 @@ export default function ProfileApp() {
           <div className="w-full space-y-2.5 text-left text-xs font-mono text-slate-400">
             <div className="flex items-center gap-2">
               <Briefcase size={12} className="text-cyber-purple shrink-0" />
-              <span className="truncate">B.Tech CSE 3rd Year</span>
+              <span className="truncate">B.Tech CSE 4th Year</span>
             </div>
             <div className="flex items-center gap-2">
               <MapPin size={12} className="text-cyber-pink shrink-0" />

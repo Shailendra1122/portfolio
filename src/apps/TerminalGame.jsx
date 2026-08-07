@@ -98,7 +98,7 @@ export default function TerminalGame() {
             "  - Phone: +91 7080692505",
             "  - GitHub: https://github.com/Shailendra1122/",
             "  - LinkedIn: https://www.linkedin.com/in/shailendra-pratap-singh-067281362/",
-            "  - LeetCode: https://leetcode.com/u/Shailendra1122/"
+            "  - LeetCode: https://leetcode.com/u/Shailendra040/"
           );
           break;
 

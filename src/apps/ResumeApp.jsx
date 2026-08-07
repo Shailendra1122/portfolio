@@ -72,7 +72,7 @@ export default function ResumeApp() {
             </div>
 
             <h1 className="text-xl font-bold text-white tracking-wide uppercase">Shailendra Pratap Singh</h1>
-            <p className="text-cyber-cyan font-mono text-xs font-medium mt-1">B.Tech 3rd Year | Developer | Student</p>
+            <p className="text-cyber-cyan font-mono text-xs font-medium mt-1">B.Tech 4th Year | Developer | Student</p>
             
             <div className="flex items-center justify-center gap-3 mt-3.5 text-[10px] font-mono text-slate-400 flex-wrap">
               <span className="flex items-center gap-1"><Mail size={11} className="text-cyber-purple" /> shailendraprbns@gmail.com</span>
