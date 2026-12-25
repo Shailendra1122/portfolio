@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { Github, ExternalLink, MessageSquare, ShieldAlert, Sprout, Share2, Ticket } from 'lucide-react';
+import { Github, ExternalLink, MessageSquare, ShieldAlert, Sprout, Share2, Ticket, Brain, Users } from 'lucide-react';
 
 function useInView(threshold = 0.1) {
   const ref = useRef(null);
@@ -16,6 +16,22 @@ function useInView(threshold = 0.1) {
 }
 
 const PROJECTS_DATA = [
+  {
+    title: 'MRI Insight — Brain Tumor Detection',
+    displayName: 'MRI Insight',
+    category: 'AI / ML',
+    description: 'Team major project: 4-class brain MRI tumor classification & explainability pipeline with MobileNetV3-Small (94.44% test accuracy, sub-15ms CPU inference), Dual Grad-CAM heatmaps, uncertainty rejection, and automated clinical PDF reports.',
+    tech: ['PyTorch', 'FastAPI', 'React', 'TypeScript', 'OpenCV', 'Tailwind CSS'],
+    github: 'https://github.com/Shailendra1122/MRI_Insight',
+    live: null,
+    isPublicRepo: true,
+    team: true,
+    icon: Brain,
+    gradient: 'from-[#06B6D4] via-[#0891B2] to-[#312E81]',
+    accentColor: '#06B6D4',
+    categoryColor: 'bg-cyan-500/10 text-cyan-400 border-cyan-500/20',
+    featured: true,
+  },
   {
     title: 'JobQuest — Job Tracker',
     displayName: 'JobQuest',
@@ -99,12 +115,20 @@ function ProjectCard({ proj, delay, inView }) {
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
     >
-      {/* Featured Badge */}
-      {proj.featured && (
-        <div className="absolute top-3 right-3 z-10 px-2 py-0.5 rounded-full bg-[#FF5F8F]/15 border border-[#FF5F8F]/30 text-[#FF5F8F] text-[9px] font-mono font-bold uppercase tracking-wider">
-          Featured
-        </div>
-      )}
+      {/* Top Badges */}
+      <div className="absolute top-3 left-3 right-3 z-10 flex items-center justify-between gap-2 pointer-events-none">
+        {proj.team ? (
+          <div className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-500/20 border border-cyan-400/40 text-cyan-200 text-[9px] font-mono font-bold uppercase tracking-wider backdrop-blur-md">
+            <Users size={10} />
+            Team Project
+          </div>
+        ) : <span />}
+        {proj.featured && (
+          <div className="px-2 py-0.5 rounded-full bg-[#FF5F8F]/15 border border-[#FF5F8F]/30 text-[#FF5F8F] text-[9px] font-mono font-bold uppercase tracking-wider backdrop-blur-md">
+            Featured
+          </div>
+        )}
+      </div>
 
       {/* Gradient Banner */}
       <div className={`relative h-36 bg-gradient-to-br ${proj.gradient} flex items-center justify-center overflow-hidden`}>
@@ -163,7 +187,7 @@ function ProjectCard({ proj, delay, inView }) {
             className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/[0.05] border border-white/[0.1] text-slate-300 hover:bg-white/[0.1] hover:text-white hover:border-white/20 text-[11px] font-semibold transition-all duration-200"
           >
             <Github size={13} />
-            Code
+            {proj.live ? 'Code' : proj.isPublicRepo ? 'View on GitHub' : 'Code'}
           </a>
           {proj.live ? (
             <a
@@ -175,7 +199,7 @@ function ProjectCard({ proj, delay, inView }) {
               <ExternalLink size={13} />
               Live Demo
             </a>
-          ) : (
+          ) : proj.isPublicRepo ? null : (
             <div className="flex-1 flex items-center justify-center gap-1.5 py-2.5 rounded-xl bg-white/[0.03] border border-white/[0.06] text-slate-600 text-[11px] font-semibold cursor-not-allowed">
               Private Repo
             </div>
